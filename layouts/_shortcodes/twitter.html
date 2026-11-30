@@ -1,0 +1,11 @@
+{{- /* X（旧Twitter）。使い方：{{< twitter "https://x.com/ユーザー名/status/1234567890" >}}（ポストのURL） */ -}}
+{{- $url := .Get 0 | replaceRE `^https?://(www\.)?x\.com/` "https://twitter.com/" -}}
+<div class="twitter_embed">
+  <blockquote class="twitter-tweet" data-lang="ja" data-dnt="true" data-align="left">
+    <a href="{{ $url }}">{{ $url }}</a>
+  </blockquote>
+</div>
+{{- if not (.Page.Scratch.Get "twitter_js") }}
+{{- .Page.Scratch.Set "twitter_js" true }}
+<script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+{{- end }}

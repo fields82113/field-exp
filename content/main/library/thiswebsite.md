@@ -23,7 +23,7 @@ category = "ネット遍歴"
         - 同上
     - PhotoCraft（ArtCraft Crafting Apps）
 - サーバー/ドメイン
-    - Cloudflare page
+    - Cloudflare pages
 - アシスタント
     - ChatGPT
         - 設計思想と画面遷移の構築

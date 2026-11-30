@@ -1,0 +1,10 @@
+{{- /* SoundCloud。使い方：{{< soundcloud "https://soundcloud.com/ユーザー名/曲名" >}}（曲の完全なURL） */ -}}
+{{- $url := .Get 0 -}}
+<div class="soundcloud">
+  <iframe
+    src="https://w.soundcloud.com/player/?url={{ $url | urlquery }}&color=%239c9c9c&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false"
+    title="SoundCloud"
+    loading="lazy"
+    allow="autoplay">
+  </iframe>
+</div>

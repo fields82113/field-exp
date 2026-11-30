@@ -26,6 +26,10 @@ body {
   display: none;   /* スマホ用改行は隠す */
 }
 
+table {
+    border: 1px solid #9C9C9C;
+}
+
 
 
 a:not(:has(.menu-title, .menu-title_middle)) {
@@ -540,3 +544,42 @@ details.cat[open] > summary .cat_title::before { transform: rotate(90deg); }
 }
 .postnav_next { justify-self: start; }
 .postnav_prev { justify-self: end; }
+
+
+/* ---------- 記事に埋め込むニコニコ動画 ---------- */
+/* デスクトップ：幅640px（16:9）。スマホは画面幅いっぱい（max-widthより狭いので自動で縮む） */
+.niconico,
+.youtube {
+    position: relative;
+    width: 100%;
+    max-width: 640px;
+    aspect-ratio: 16 / 9;
+    margin: 24px 0;
+}
+.niconico iframe,
+.youtube iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+
+/* 記事内の表：画面より広いときは、表の中だけ横にスクロールする */
+.post table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+.post th, .post td { border: 1px solid #999; padding: 6px 10px; vertical-align: top; }
+
+/* 長いURLなどが画面からはみ出さないように折り返す */
+.post { overflow-wrap: anywhere; }
+
+
+/* ---------- 記事に埋め込む SoundCloud・X（Twitter） ---------- */
+/* SoundCloud：デスクトップは幅640px、高さ166px（スマホは画面幅いっぱい） */
+.soundcloud { width: 100%; max-width: 640px; margin: 24px 0; }
+.soundcloud iframe { display: block; width: 100%; height: 166px; border: 0; }
+
+/* X：ポストの幅は最大550px（Xの仕様）。左に寄せる */
+.twitter_embed { width: 100%; max-width: 550px; margin: 24px 0; }
+.twitter_embed .twitter-tweet { margin: 0; }

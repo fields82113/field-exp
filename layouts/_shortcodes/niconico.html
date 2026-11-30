@@ -1,0 +1,10 @@
+{{- /* ニコニコ動画の埋め込み。使い方：{{< niconico "sm12203159" >}} */ -}}
+<div class="niconico">
+  <iframe
+    src="https://embed.nicovideo.jp/watch/{{ .Get 0 }}"
+    title="ニコニコ動画 {{ .Get 0 }}"
+    loading="lazy"
+    allowfullscreen
+    allow="autoplay; fullscreen">
+  </iframe>
+</div>
