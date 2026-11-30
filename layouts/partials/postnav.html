@@ -1,5 +1,5 @@
 {{/* 記事の上のナビ：< 次の記事 ｜ 記事一覧に戻る ｜ 前の記事 >
-     同じカテゴリの記事を新着順に並べたとき、次(=1つ古い)・前(=1つ新しい)。ない側はリンクを出さない */}}
+     同じカテゴリの記事を新着順に並べたとき、次(=1つ新しい)・前(=1つ古い)。ない側はリンクを出さない */}}
 {{ $lib := site.GetPage "/main/library" }}
 {{ $pages := $lib.RegularPages.ByDate.Reverse }}
 {{ with .Params.category }}{{ $pages = where $pages "Params.category" . }}{{ end }}
@@ -8,8 +8,8 @@
 {{ range $i, $p := $pages }}{{ if eq $p.RelPermalink $self.RelPermalink }}{{ $idx = $i }}{{ end }}{{ end }}
 {{ $next := "" }}{{ $prev := "" }}
 {{ if ge $idx 0 }}
-  {{ if lt (add $idx 1) (len $pages) }}{{ $next = index $pages (add $idx 1) }}{{ end }}
-  {{ if gt $idx 0 }}{{ $prev = index $pages (sub $idx 1) }}{{ end }}
+  {{ if gt $idx 0 }}{{ $next = index $pages (sub $idx 1) }}{{ end }}
+  {{ if lt (add $idx 1) (len $pages) }}{{ $prev = index $pages (add $idx 1) }}{{ end }}
 {{ end }}
 <nav class="contents postnav" aria-label="記事ナビゲーション">
   <span class="postnav_next">{{ with $next }}<a href="{{ .RelPermalink }}" rel="next" title="{{ .Title }}">&lt; 次の記事</a>{{ end }}</span>
